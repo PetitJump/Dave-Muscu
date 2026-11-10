@@ -1,0 +1,54 @@
+.friend-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -16px -16px;
+  padding: 0 16px 16px;
+  scrollbar-width: none;
+}
+
+.friend-title {
+  margin: 14px 2px 4px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.friend-title:first-child {
+  margin-top: 2px;
+}
+
+.friend-templates li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 2px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.friend-templates li > span {
+  display: grid;
+  min-width: 0;
+}
+
+.friend-templates strong {
+  font-weight: 600;
+}
+
+.friend-templates small {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-templates .btn-small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.friend-templates .btn-small:disabled {
+  color: var(--up);
+}

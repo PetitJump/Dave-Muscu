@@ -1,0 +1,33 @@
+/* Accueil : classement d'exemple, choix de la séance, états vides. */
+
+.home-board-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-hint {
+  padding: 0 4px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+
+.pick-list.home-start {
+  max-height: min(56dvh, 460px);
+}
+
+.home-start-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--fill-1);
+  color: var(--accent);
+}
+
+.home-start button:disabled,
+.templates .template:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

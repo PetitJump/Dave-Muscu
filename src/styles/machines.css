@@ -1,0 +1,117 @@
+/* Machines : cartes à toucher, machines masquées, fiche de détail.
+   styles.css est chargé après ce fichier : les règles qui le surchargent sont plus précises. */
+
+.machine.machine-card {
+  width: 100%;
+  align-content: start;
+  text-align: left;
+  transition: transform 0.12s;
+}
+
+.machine.machine-card:active {
+  transform: scale(0.985);
+}
+
+.machine-media {
+  position: relative;
+}
+
+.machine-tags {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Masquée : la photo et le texte s'effacent, l'étiquette reste lisible. */
+.machine-card.is-hidden .photo {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.machine-card.is-hidden > div:last-child {
+  opacity: 0.55;
+}
+
+/* Fiche de détail : défile si l'écran est petit. */
+.machine-detail {
+  display: grid;
+  gap: 14px;
+  max-height: min(640px, calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  overflow-y: auto;
+  margin: 0 -16px -16px;
+  padding: 2px 16px 16px;
+  scrollbar-width: none;
+}
+
+.machine-detail::-webkit-scrollbar {
+  display: none;
+}
+
+.detail-photo {
+  height: 210px;
+}
+
+.detail-photo img {
+  padding: 12px;
+}
+
+.detail-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.detail-facts > div {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 10px 12px;
+  border-radius: var(--r-m);
+  background: var(--fill-1);
+}
+
+.detail-facts dt {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.detail-facts dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-facts dd small {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.detail-chart {
+  display: grid;
+  gap: 4px;
+}
+
+.detail-chart h3 {
+  margin: 0;
+  padding-left: 2px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.machine-detail .form-note {
+  margin-top: -6px;
+}
+
+.detail-credit {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-3);
+  font-size: 12.5px;
+}

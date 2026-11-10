@@ -1,0 +1,5 @@
+/* Bienvenue : message d'erreur du formulaire. */
+
+.form-note.welcome-error {
+  color: rgb(var(--pink-rgb));
+}

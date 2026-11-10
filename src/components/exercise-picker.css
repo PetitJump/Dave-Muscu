@@ -1,0 +1,28 @@
+.picker-form {
+  display: grid;
+  gap: 14px;
+}
+
+.picker-form .chips {
+  margin: 0 -16px;
+}
+
+.picker-create {
+  margin-top: 4px;
+  border: 1px dashed rgb(255 255 255 / 0.2);
+}
+
+.picker-create-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--fill-1);
+  color: var(--accent);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
