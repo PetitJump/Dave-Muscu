@@ -1,3 +1,4 @@
+import { cloudflare } from '@cloudflare/vite-plugin'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -5,6 +6,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [
     react(),
+    // Le serveur (worker/) tourne avec l'appli, en local comme en ligne : /api/* lui revient.
+    cloudflare(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,

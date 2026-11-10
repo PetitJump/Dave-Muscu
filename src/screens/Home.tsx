@@ -7,7 +7,7 @@ import { startSession } from '../data/repo'
 import type { Template } from '../data/types'
 import { formatDuration, localDay, longDay, monthKey, relativeDay } from '../domain/dates'
 import { finished, sessionTotals, sessionsInMonth, weeklySessions } from '../domain/stats'
-import { boardSessions, friendById } from '../mock'
+import { HomeBoard } from '../components/HomeBoard'
 import '../styles/home.css'
 import { MachinePhoto, MiniBars, Section, Sheet, fr } from '../ui'
 
@@ -74,8 +74,6 @@ export function Home({ go }: { go: Go }) {
     }
   }
 
-  const month = capitalize(new Date().toLocaleDateString('fr-FR', { month: 'long' }))
-
   return (
     <div className="page">
       <header className="top">
@@ -115,31 +113,7 @@ export function Home({ go }: { go: Go }) {
           </div>
         </section>
 
-        <section className="section">
-          <div className="section-head">
-            <h2 className="home-board-title">
-              {month}, Les potes <span className="tag tag-accent">Exemple</span>
-            </h2>
-            <button type="button" className="link" onClick={() => go('classement')}>
-              Voir tout
-            </button>
-          </div>
-          <ol className="glass board" aria-label="Classement d'exemple, séances du mois">
-            {boardSessions.slice(0, 4).map((row, i) => {
-              const friend = friendById(row.id)
-              return (
-                <li key={row.id} className={friend.me ? 'rank-row me' : 'rank-row'}>
-                  <span className="rank">{i + 1}</span>
-                  <span className="avatar">{friend.pseudo[0]}</span>
-                  <span className="who">{friend.me ? 'Toi' : friend.pseudo}</span>
-                  <span className="score">
-                    {fr(row.value)} <small>séances</small>
-                  </span>
-                </li>
-              )
-            })}
-          </ol>
-        </section>
+        <HomeBoard go={go} />
 
         <Section
           title="Mes séances"

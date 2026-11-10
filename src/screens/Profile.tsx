@@ -1,11 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Camera, Download, FlaskConical, KeyRound, Monitor, Smartphone, Upload } from 'lucide-react'
+import { Camera, Download, FlaskConical, Monitor, Smartphone, Upload } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { AccountCard } from '../components/AccountCard'
 import { hasData, loadDemo } from '../data/demo'
 import { useCurrentProfile } from '../data/profile'
 import { clearAll, exportBackup, importBackup, updateProfile } from '../data/repo'
 import { CHAIN_LABEL, type Chain } from '../data/types'
 import { localDay } from '../domain/dates'
+import { useAccount } from '../sync/account'
+import { updateAccount } from '../sync/actions'
 import '../styles/profile.css'
 import { Segmented } from '../ui'
 
@@ -15,6 +18,7 @@ const NOT_A_BACKUP = "Ce fichier n'est pas une sauvegarde Dave Muscu."
 
 export function Profile() {
   const profile = useCurrentProfile()
+  const account = useAccount()
   // Même test que loadDemo : l'exemple ne se charge que sur une appli vide.
   const filled = useLiveQuery(hasData, [])
   const [draft, setDraft] = useState(profile.pseudo)
@@ -30,7 +34,14 @@ export function Profile() {
   const savePseudo = async (e: FormEvent) => {
     e.preventDefault()
     if (!changed || !valid) return
-    await updateProfile({ pseudo: clean })
+    try {
+      // Avec un compte en ligne, le pseudo change aussi côté serveur (réseau nécessaire).
+      if (account?.token) await updateAccount({ pseudo: clean })
+      else await updateProfile({ pseudo: clean })
+    } catch (err) {
+      setStatus(err instanceof Error ? err.message : "Le pseudo n'a pas pu être changé.")
+      return
+    }
     setDraft(clean)
     setSaved(true)
   }
@@ -141,7 +152,7 @@ export function Profile() {
           </form>
           <div className="form-row profile-span">
             <span>Ta salle</span>
-            <Segmented label="Ta salle" value={profile.chain} onChange={(chain) => void updateProfile({ chain })} options={CHAINS} />
+            <Segmented label="Ta salle" value={profile.chain} onChange={(chain) => void (account?.token ? updateAccount({ chain }) : updateProfile({ chain })).catch((err: unknown) => setStatus(err instanceof Error ? err.message : "La salle n'a pas pu être changée."))} options={CHAINS} />
           </div>
         </section>
 
@@ -179,19 +190,13 @@ export function Profile() {
           </button>
         </section>
 
-        <section className="glass card info">
-          <KeyRound size={20} aria-hidden />
-          <div>
-            <h2>Compte et code de connexion</h2>
-            <p>Bientôt disponibles.</p>
-          </div>
-        </section>
+        <AccountCard />
 
         <section className="glass card info">
           <Monitor size={20} aria-hidden />
           <div>
             <h2>Voir tes scores sur PC</h2>
-            <p>Ça arrive avec les comptes. Tu ouvriras la même adresse dans ton navigateur.</p>
+            <p>Ouvre {location.origin} sur ton PC, puis connecte-toi avec ton pseudo et ton code.</p>
           </div>
         </section>
 

@@ -52,3 +52,31 @@
 .friend-templates .btn-small:disabled {
   color: var(--up);
 }
+
+.ranking-invite {
+  justify-items: center;
+  text-align: center;
+}
+
+.ranking-invite > svg {
+  color: rgb(var(--pink-rgb));
+}
+
+.ranking-link {
+  display: grid;
+  place-items: center;
+}
+
+.board-note {
+  padding: 0 4px;
+  color: var(--text-3);
+}
+
+.btn-link.group-leave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: 13px;
+}

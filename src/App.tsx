@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { buildExercises, ExercisesContext, useCustomExercises, useProfile } from './data/hooks'
 import { ProfileContext } from './data/profile'
 import { closeStaleSession } from './data/repo'
+import { useAccount } from './sync/account'
+import { startAutoSync } from './sync/engine'
 import { Home } from './screens/Home'
 import { Machines } from './screens/Machines'
 import { Profile } from './screens/Profile'
@@ -51,6 +53,14 @@ export default function App() {
   const custom = useCustomExercises()
   const exercises = useMemo(() => (custom ? buildExercises(custom) : null), [custom])
   const [route, setRoute] = useState<Route>(readRoute)
+  const account = useAccount()
+  const token = account?.token
+
+  // Synchro automatique avec le serveur, seulement avec un compte connecté.
+  useEffect(() => {
+    if (!token) return
+    return startAutoSync()
+  }, [token])
 
   // Une séance oubliée ouverte depuis des heures est close au lancement,
   // et quand l'appli revient au premier plan (elle peut rester ouverte des jours en fond).

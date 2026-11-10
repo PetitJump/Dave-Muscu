@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dave-muscu",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "send_metrics": false,
+  "assets": {
+    "not_found_handling": "single-page-application",
+    // Seule l'API réveille le Worker : l'appli elle-même reste servie même si le quota est atteint.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dave-muscu",
+      "database_id": "2bee7031-2732-44c0-a1ff-a1360fbed185",
+      "migrations_dir": "worker/migrations"
+    }
+  ]
+}
