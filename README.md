@@ -1,5 +1,8 @@
 # Dave Muscu
 
+Ce projet a été codé avec une intelligence artificielle, à partir de mes choix et de mes tests en salle.
+Ce README a également été rédigé avec l'aide d'une intelligence artificielle.
+
 Carnet de muscu entre potes. On note ses séances à la salle, même sans réseau, et on compare ses charges avec ses potes, machine par machine.
 
 Appli en ligne : https://dave-muscu.dave-muscu.workers.dev
