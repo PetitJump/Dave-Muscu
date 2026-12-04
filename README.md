@@ -5,7 +5,67 @@ Ce README a également été rédigé avec l'aide d'une intelligence artificiell
 
 Carnet de muscu entre amis. On note ses séances à la salle, même sans réseau, et on compare ses charges avec ses amis, machine par machine.
 
-Appli en ligne : https://dave-muscu.dave-muscu.workers.dev
+<p align="center">
+  <a href="https://dave-muscu.dave-muscu.workers.dev"><strong>Ouvrir l'appli</strong></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/PWA-hors%20ligne-5A0FC8?logo=pwa&logoColor=white" alt="PWA hors ligne">
+  <img src="https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers et D1">
+  <img src="https://img.shields.io/badge/tests-53%20Vitest-6E9F18?logo=vitest&logoColor=white" alt="53 tests Vitest">
+  <img src="https://img.shields.io/badge/licence-Unlicense-lightgrey" alt="Unlicense">
+</p>
+
+<p align="center">
+  <img src="docs/captures/banniere.webp" alt="Trois écrans de Dave Muscu : séance en cours, accueil et classement" width="900">
+</p>
+
+## Aperçu
+
+### Sur téléphone
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/captures/accueil.webp" width="240" alt="Accueil"><br><sub><b>Accueil</b> : séances, classement du mois, modèles</sub></td>
+    <td align="center"><img src="docs/captures/seance.webp" width="240" alt="Séance en cours"><br><sub><b>Séance</b> : saisie au + et −, conseil de charge</sub></td>
+    <td align="center"><img src="docs/captures/bilan.webp" width="240" alt="Bilan de séance"><br><sub><b>Bilan</b> : volume, durée, comparaison</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/captures/scores.webp" width="240" alt="Scores"><br><sub><b>Scores</b> : charge max, volume, assiduité</sub></td>
+    <td align="center"><img src="docs/captures/classement.webp" width="240" alt="Classement"><br><sub><b>Classement</b> : charges du mois par machine</sub></td>
+    <td align="center"><img src="docs/captures/profil-ami.webp" width="240" alt="Profil d'un ami"><br><sub><b>Profil d'un ami</b> : records, séances à copier</sub></td>
+  </tr>
+</table>
+
+### Sur PC
+
+La même adresse s'adapte au grand écran, pour suivre ses scores au calme.
+
+<p align="center">
+  <img src="docs/captures/pc-scores.webp" alt="Scores sur PC" width="900">
+</p>
+
+<details>
+<summary>Plus de captures PC</summary>
+<br>
+<p align="center">
+  <img src="docs/captures/pc-accueil.webp" alt="Accueil sur PC" width="900">
+  <img src="docs/captures/pc-classement.webp" alt="Classement sur PC" width="900">
+</p>
+</details>
+
+<sub>Captures faites avec des comptes et des données d'exemple. Les photos des machines (Matrix, Technogym) sont masquées sur les captures, car elles appartiennent aux fabricants.</sub>
+
+## Points techniques
+
+- **Hors ligne d'abord** : toutes les écritures vont dans IndexedDB, puis une file d'envoi les synchronise avec le serveur dès que le réseau revient.
+- **Synchronisation incrémentale** : un curseur par compte, envoi par paquets, réception paginée, suppressions douces et « la plus récente gagne » en cas de conflit.
+- **Serveur à 0 €** : un seul Cloudflare Worker sert l'appli et l'API, données dans D1 (SQLite), offre gratuite.
+- **Sécurité** : codes salés et hachés, jetons de 256 bits stockés hachés, limite d'essais de connexion, CSP stricte, contrôle de toutes les données reçues.
+- **Testé** : 53 tests Vitest sur la logique métier, la base locale et l'API (comptes, synchronisation, isolation des comptes, classement).
+- **Design** : thème « verre » fait main, sans bibliothèque d'interface, accessible au clavier.
 
 ## Sommaire
 
@@ -134,6 +194,7 @@ worker/
 public/
   _headers           en-têtes de sécurité (CSP)
   icons/             icônes de l'appli
+docs/captures/      captures d'écran du README
 scripts/
   gen-icons.mjs      génération des icônes
 ```
