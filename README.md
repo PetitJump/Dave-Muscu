@@ -198,3 +198,9 @@ Les photos viennent des sites des fabricants (Matrix et Technogym). Elles sont a
 - [x] Classement des charges machine par machine, copie de séance d'un ami
 - [ ] Classement de régularité (à partir de décembre 2026)
 - [ ] Défis entre amis, progression en %
+
+## Licence
+
+Code dans le domaine public, sous [The Unlicense](LICENSE) : tout le monde peut l'utiliser, le copier, le modifier et le vendre, sans condition ni obligation de citer l'auteur.
+
+Les photos des machines n'en font pas partie : elles restent la propriété de Matrix et Technogym et ne sont pas incluses dans le dépôt.

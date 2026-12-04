@@ -115,7 +115,7 @@ describe('comptes', () => {
 
 describe('synchro', () => {
   it('envoie depuis un appareil et retrouve tout sur un autre', async () => {
-    const { token } = await register('Sam')
+    const { token } = await register('Lou')
     const push = await call<{ cursor: number; rejected: number; changes: { sets: unknown[] } }>(
       'POST',
       '/api/sync',
@@ -167,6 +167,16 @@ describe('synchro', () => {
     }
     expect(seen.size).toBe(1600)
     expect(rounds).toBeGreaterThan(1600 / PULL_PAGE)
+  })
+
+  it('isole les carnets : même identifiant, comptes différents', async () => {
+    const a = await register('Carnet A')
+    const b = await register('Carnet B')
+    const row = set('chest-press', '2026-11-05', 50, 10, { id: 'meme-id', updatedAt: 1000 })
+    await call('POST', '/api/sync', { cursor: 0, changes: changes({ sets: [row] }) }, a.token)
+    await call('POST', '/api/sync', { cursor: 0, changes: changes({ sets: [{ ...row, weight: 120, updatedAt: 9000 }] }) }, b.token)
+    const pullA = await call<{ changes: { sets: { weight: number }[] } }>('POST', '/api/sync', { cursor: 0, changes: changes({}) }, a.token)
+    expect(pullA.data.changes.sets).toEqual([expect.objectContaining({ weight: 50 })])
   })
 
   it('refuse un envoi trop gros', async () => {
