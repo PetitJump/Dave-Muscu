@@ -3,7 +3,7 @@
 Ce projet a été codé avec une intelligence artificielle, à partir de mes choix et de mes tests en salle.
 Ce README a également été rédigé avec l'aide d'une intelligence artificielle.
 
-Carnet de muscu entre potes. On note ses séances à la salle, même sans réseau, et on compare ses charges avec ses potes, machine par machine.
+Carnet de muscu entre amis. On note ses séances à la salle, même sans réseau, et on compare ses charges avec ses amis, machine par machine.
 
 Appli en ligne : https://dave-muscu.dave-muscu.workers.dev
 
@@ -41,10 +41,10 @@ On crée un compte avec un **pseudo** et sa **salle** (Basic-Fit ou Fitness Park
 | **Accueil** | Total de séances, séances par semaine, aperçu du classement, ses modèles de séance, la dernière séance. Bouton pour commencer ou reprendre une séance. |
 | **Séance** | On ajoute ses séries avec les boutons + et − (charge et répétitions), l'effort (facile, moyen, dur) et des notes. La dernière perf s'affiche avec un conseil de charge. |
 | **Bilan** | Résumé de fin de séance : durée, séries, volume, records battus. |
-| **Modèles** | On crée ses séances nommées (ex. « Push »), avec ses exercices dans son ordre. Aucune séance toute faite : chacun crée les siennes ou copie celle d'un pote. |
+| **Modèles** | On crée ses séances nommées (ex. « Push »), avec ses exercices dans son ordre. Aucune séance toute faite : chacun crée les siennes ou copie celle d'un ami. |
 | **Machines** | Catalogue d'une cinquantaine d'exercices avec photos des machines de sa chaîne (Matrix pour Basic-Fit, Technogym pour Fitness Park). On peut ajouter ses propres exercices. |
 | **Scores** | Charge max, volume, assiduité et poids de corps, avec graphiques. |
-| **Classement** | Classement des charges dans ses groupes, machine par machine. Toucher un pote pour voir ses records et copier ses séances. |
+| **Classement** | Classement des charges dans ses groupes, machine par machine. Toucher un ami pour voir ses records et copier ses séances. |
 | **Profil** | Pseudo, salle, poids de corps, code de connexion, sauvegarde et suppression du compte. |
 
 ### Séance libre ou modèle
@@ -61,10 +61,10 @@ L'appli suit une double progression : quand on fait toutes ses répétitions cib
 ## Comptes, groupes et classement
 
 - **Compte** : pseudo et code de connexion. Pas d'e-mail, pas de mot de passe à inventer.
-- **Groupes** : on crée un groupe et on partage son code à ses potes, ou on rejoint un groupe avec un code. On peut être dans plusieurs groupes et en quitter un à tout moment.
+- **Groupes** : on crée un groupe et on partage son code à ses amis, ou on rejoint un groupe avec un code. On peut être dans plusieurs groupes et en quitter un à tout moment.
 - **Classement** : pour l'instant, seulement le **classement des charges, machine par machine**, remis à zéro chaque mois. Les exercices perso ne comptent pas (impossible de comparer).
-- **Ce que voient les potes** : classement, records et modèles de séance. **Jamais le poids de corps.**
-- **Copier une séance** : dans Classement, toucher le nom d'un pote, puis « Copier » sur une de ses séances. Elle arrive dans ses Modèles.
+- **Ce que voient les amis** : classement, records et modèles de séance. **Jamais le poids de corps.**
+- **Copier une séance** : dans Classement, toucher le nom d'un ami, puis « Copier » sur une de ses séances. Elle arrive dans ses Modèles.
 
 ## Hors ligne et synchronisation
 
@@ -127,7 +127,7 @@ worker/
   index.ts           routeur de l'API
   auth.ts            inscription, connexion, jetons
   sync.ts            envoi et réception des changements
-  groups.ts          groupes, classement, profil d'un pote
+  groups.ts          groupes, classement, profil d'un ami
   validate.ts        contrôle des données reçues
   crypto.ts          hachage des codes et des jetons
   migrations/        schéma SQL de la base D1
@@ -176,7 +176,7 @@ Toutes les routes sauf inscription et connexion demandent l'en-tête `Authorizat
 | POST | `/api/groups/join` | Rejoindre un groupe avec son code |
 | GET | `/api/groups/:id/board?month=AAAA-MM` | Classement des charges du mois |
 | POST | `/api/groups/:id/leave` | Quitter le groupe |
-| GET | `/api/groups/:id/members/:userId` | Records et séances d'un pote |
+| GET | `/api/groups/:id/members/:userId` | Records et séances d'un ami |
 
 ### Photos des machines
 
@@ -188,13 +188,13 @@ Les photos viennent des sites des fabricants (Matrix et Technogym). Elles sont a
 - Jeton de session aléatoire de 256 bits, stocké haché côté serveur.
 - Après 10 échecs de connexion en 15 minutes sur un pseudo, les essais sont bloqués un moment.
 - En-têtes de sécurité stricts (Content Security Policy) dans `public/_headers`.
-- Le poids de corps n'est jamais envoyé aux potes.
+- Le poids de corps n'est jamais envoyé aux amis.
 - Supprimer son compte dans Profil efface ses données du serveur.
 
 ## Feuille de route
 
 - [x] Carnet hors ligne, modèles, conseil de charge, scores
 - [x] Comptes, synchronisation, groupes
-- [x] Classement des charges machine par machine, copie de séance d'un pote
+- [x] Classement des charges machine par machine, copie de séance d'un ami
 - [ ] Classement de régularité (à partir de décembre 2026)
-- [ ] Défis entre potes, progression en %
+- [ ] Défis entre amis, progression en %
