@@ -1,0 +1,29 @@
+/* Bienvenue : nouveau profil ou connexion, puis code du compte créé (aussi montré dans Profil). */
+
+.form-note.welcome-error {
+  color: rgb(var(--pink-rgb));
+}
+
+.welcome-form,
+.new-code {
+  display: grid;
+  gap: 14px;
+}
+
+.welcome-card button:disabled,
+.new-code button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Un appui sélectionne tout le code, pour le copier à la main sans presse-papiers. */
+.new-code-value {
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.new-code > .new-code-help {
+  color: var(--text-2);
+  font-size: 14px;
+  text-align: center;
+}

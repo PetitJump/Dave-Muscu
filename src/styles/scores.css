@@ -1,0 +1,71 @@
+/* Scores : écart neutre, tuile à remplir, invitation de départ.
+   styles.css est chargé après ce fichier : les règles qui le surchargent sont plus précises. */
+
+.delta.delta-flat {
+  color: var(--text-2);
+}
+
+.tile.tile-add {
+  width: 100%;
+  display: grid;
+  align-content: start;
+  align-self: stretch;
+  text-align: left;
+}
+
+.tile-add-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card.scores-invite {
+  justify-items: center;
+  gap: 10px;
+  padding: 30px 20px 22px;
+  text-align: center;
+}
+
+.scores-invite-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  border-radius: 18px;
+  background: var(--fill-2);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--shine);
+}
+
+.card.scores-invite h2 {
+  font-size: 20px;
+}
+
+.scores-invite > p {
+  max-width: 340px;
+  color: var(--text-2);
+}
+
+.scores-invite .btn-primary {
+  display: grid;
+  place-items: center;
+  max-width: 320px;
+  margin-top: 8px;
+}
+
+.scores-invite .btn-link {
+  display: grid;
+  place-items: center;
+}
+
+@media (min-width: 960px) {
+  .scores-invite {
+    grid-column: span 8;
+    align-content: center;
+  }
+}

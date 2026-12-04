@@ -1,0 +1,72 @@
+/* Mes séances : liste et éditeur. */
+
+.tpl-head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.tpl-list .tpl-chevron,
+.tpl-list .photo-empty svg {
+  color: var(--text-3);
+}
+
+.tpl-rows {
+  overflow: hidden;
+}
+
+.tpl-rows li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  padding: 9px;
+  border-top: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.tpl-rows li:first-child {
+  border-top: 0;
+}
+
+.tpl-moves {
+  display: flex;
+  gap: 4px;
+}
+
+.tpl-moves .icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+.tpl-moves .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tpl-error {
+  color: rgb(var(--pink-rgb));
+  font-size: 13px;
+  text-align: center;
+}
+
+.tpl-more {
+  display: grid;
+  gap: 4px;
+}
+
+.tpl-more .btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-link.tpl-delete {
+  color: rgb(var(--pink-rgb));
+}
+
+@media (min-width: 960px) {
+  .tpl-page {
+    max-width: 720px;
+  }
+}

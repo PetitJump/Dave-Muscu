@@ -1,0 +1,51 @@
+/* Profil : identité modifiable, données du téléphone. */
+
+.profile-card.profile-me {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.profile-span {
+  grid-column: 1 / -1;
+}
+
+.profile-pseudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.profile-pseudo .btn-ghost {
+  height: 50px;
+}
+
+.profile-pseudo .btn-ghost:disabled,
+.profile-data button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.profile-hint {
+  grid-column: 1 / -1;
+  padding-left: 2px;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.profile-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profile-demo {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.btn-link.profile-wipe,
+.form-note.profile-error {
+  color: rgb(var(--pink-rgb));
+}
