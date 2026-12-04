@@ -257,7 +257,7 @@ Les photos viennent des sites des fabricants (Matrix et Technogym). Elles sont a
 - [x] Carnet hors ligne, modèles, conseil de charge, scores
 - [x] Comptes, synchronisation, groupes
 - [x] Classement des charges machine par machine, copie de séance d'un ami
-- [ ] Classement de régularité (à partir de décembre 2026)
+- [ ] Classement de régularité
 - [ ] Défis entre amis, progression en %
 
 ## Licence

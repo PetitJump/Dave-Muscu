@@ -12,7 +12,7 @@ import '../styles/ranking.css'
 import { Chips, Segmented, Sheet, fr } from '../ui'
 
 // Classement entre amis. Pour l'instant : seulement les charges, machine par machine.
-// Le classement de régularité commence en décembre.
+// Le classement de régularité viendra plus tard.
 
 export const SELECTED_KEY = 'dave-muscu:groupe'
 
@@ -354,7 +354,7 @@ function Groups({ account }: { account: Account }) {
         <h1>Classement</h1>
         <p>{resetLine(month)}</p>
       </header>
-      <p className="glass example-note">Pour l'instant, on se compare sur les charges, machine par machine. Le classement de régularité commence en décembre.</p>
+      <p className="glass example-note">Pour l'instant, on se compare sur les charges, machine par machine. Le classement de régularité arrive bientôt.</p>
       {error && (
         <p className="form-note account-error" role="alert">
           {error}
