@@ -115,7 +115,7 @@ export function AccountCard() {
         <div className="card-head">
           <div>
             <h2>Compte en ligne</h2>
-            <p>Crée ton compte pour sauvegarder en ligne, voir tes scores sur PC et rejoindre tes potes au classement.</p>
+            <p>Crée ton compte pour sauvegarder en ligne, voir tes scores sur PC et rejoindre tes amis au classement.</p>
           </div>
         </div>
         <button type="button" className="btn-primary" disabled={busy} onClick={() => run(async () => setCreated(await register(profile.pseudo, profile.chain)))}>

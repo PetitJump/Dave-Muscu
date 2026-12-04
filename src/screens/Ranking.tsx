@@ -11,7 +11,7 @@ import { ApiFailure } from '../sync/api'
 import '../styles/ranking.css'
 import { Chips, Segmented, Sheet, fr } from '../ui'
 
-// Classement entre potes. Pour l'instant : seulement les charges, machine par machine.
+// Classement entre amis. Pour l'instant : seulement les charges, machine par machine.
 // Le classement de régularité commence en décembre.
 
 export const SELECTED_KEY = 'dave-muscu:groupe'
@@ -71,7 +71,7 @@ function GroupSheet({ onDone, onClose }: { onDone: (group: GroupSummary, created
 
   if (created) {
     return (
-      <Sheet title={created.name} subtitle="Partage ce code à tes potes pour qu'ils rejoignent le groupe" onClose={onClose}>
+      <Sheet title={created.name} subtitle="Partage ce code à tes amis pour qu'ils rejoignent le groupe" onClose={onClose}>
         <div className="sheet-body">
           <CodeBox code={created.code} />
           <button type="button" className="btn-primary" onClick={onClose}>
@@ -107,7 +107,7 @@ function GroupSheet({ onDone, onClose }: { onDone: (group: GroupSummary, created
               setValue(e.target.value)
               setError('')
             }}
-            placeholder={mode === 'rejoindre' ? 'ABCD-EFGH' : 'Les potes de la salle'}
+            placeholder={mode === 'rejoindre' ? 'ABCD-EFGH' : 'Les amis de la salle'}
             autoCapitalize={mode === 'rejoindre' ? 'characters' : 'sentences'}
             autoComplete="off"
             maxLength={mode === 'rejoindre' ? 12 : 30}
@@ -391,7 +391,7 @@ function Groups({ account }: { account: Account }) {
           <Trophy size={26} strokeWidth={1.6} aria-hidden />
           <div>
             <h2>Aucun groupe pour l'instant</h2>
-            <p>Crée un groupe ou rejoins celui de tes potes avec leur code.</p>
+            <p>Crée un groupe ou rejoins celui de tes amis avec leur code.</p>
           </div>
           <button type="button" className="btn-primary" onClick={() => setManaging(true)}>
             Créer ou rejoindre un groupe
@@ -425,8 +425,8 @@ export function Ranking() {
         <section className="glass card ranking-invite">
           <Trophy size={26} strokeWidth={1.6} aria-hidden />
           <div>
-            <h2>{account ? 'Reconnecte-toi' : 'Le classement se joue entre potes'}</h2>
-            <p>{account ? 'Ta connexion a expiré. Reconnecte-toi dans Profil avec ton code.' : 'Crée ton compte dans Profil, puis rejoins le groupe de tes potes avec leur code.'}</p>
+            <h2>{account ? 'Reconnecte-toi' : 'Le classement se joue entre amis'}</h2>
+            <p>{account ? 'Ta connexion a expiré. Reconnecte-toi dans Profil avec ton code.' : 'Crée ton compte dans Profil, puis rejoins le groupe de tes amis avec leur code.'}</p>
           </div>
           <a className="btn-primary ranking-link" href="#profil">
             Aller dans Profil

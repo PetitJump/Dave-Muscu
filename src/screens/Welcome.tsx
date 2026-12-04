@@ -190,7 +190,7 @@ export function Welcome() {
       <header className="welcome-head">
         <img src="/favicon.svg" alt="" width={76} height={76} />
         <h1>Dave Muscu</h1>
-        <p>Ton carnet de muscu, entre potes.</p>
+        <p>Ton carnet de muscu, entre amis.</p>
       </header>
 
       {created ? (

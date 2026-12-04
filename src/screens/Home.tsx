@@ -123,7 +123,7 @@ export function Home({ go }: { go: Go }) {
             </button>
           }
         >
-          {templates.length === 0 && <p className="home-hint">Crée ta première séance, ou copie celle d'un pote depuis le Classement.</p>}
+          {templates.length === 0 && <p className="home-hint">Crée ta première séance, ou copie celle d'un ami depuis le Classement.</p>}
           <div className="templates">
             {templates.map((t) => {
               const day = lastDone.get(t.id)
@@ -145,7 +145,7 @@ export function Home({ go }: { go: Go }) {
             {templates.length === 0 && (
               <button type="button" className="glass template template-free" onClick={() => go('classement')}>
                 <Trophy size={22} aria-hidden />
-                <strong>Copier un pote</strong>
+                <strong>Copier un ami</strong>
                 <small>Depuis le Classement</small>
               </button>
             )}

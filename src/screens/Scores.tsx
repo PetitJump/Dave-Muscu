@@ -278,7 +278,7 @@ function Invite({ sessions }: { sessions: WorkoutSession[] }) {
           Créer ma première séance
         </a>
         <a className="btn-link" href="#classement">
-          Copier la séance d'un pote
+          Copier la séance d'un ami
         </a>
       </>
     )

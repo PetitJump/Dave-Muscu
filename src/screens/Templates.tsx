@@ -85,7 +85,7 @@ function List({ go, templates }: { go: Go; templates: Template[] }) {
         <section className="glass card">
           <div>
             <h2>Aucune séance pour l'instant</h2>
-            <p>Crée ta première séance, ou copie celle d'un pote depuis le Classement.</p>
+            <p>Crée ta première séance, ou copie celle d'un ami depuis le Classement.</p>
           </div>
           <button type="button" className="btn-ghost btn-wide" onClick={() => go('classement')}>
             <Trophy size={16} aria-hidden /> Voir le classement

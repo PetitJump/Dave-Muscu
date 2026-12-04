@@ -177,10 +177,10 @@ describe('synchro', () => {
 })
 
 describe('groupes et classement', () => {
-  it('crée, rejoint par code, classe et montre le profil d un pote sans son poids', async () => {
+  it('crée, rejoint par code, classe et montre le profil d un ami sans son poids', async () => {
     const a = await register('Alex')
     const b = await register('Bilal', 'fitness-park')
-    const created = await call<{ id: string; code: string }>('POST', '/api/groups', { name: 'Les potes' }, a.token)
+    const created = await call<{ id: string; code: string }>('POST', '/api/groups', { name: 'Les amis' }, a.token)
     expect(created.status).toBe(201)
     const joined = await call<{ id: string; members: number }>('POST', '/api/groups/join', { code: created.data.code.toLowerCase().replace('-', ' ') }, b.token)
     expect(joined.data).toMatchObject({ id: created.data.id, members: 2 })

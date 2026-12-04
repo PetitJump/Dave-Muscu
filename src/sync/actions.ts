@@ -121,7 +121,7 @@ export const fetchFriend = (groupId: string, memberId: string) =>
   api<FriendProfile>('GET', `/groups/${encodeURIComponent(groupId)}/members/${encodeURIComponent(memberId)}`)
 
 /**
- * Copie une séance d'un pote dans les siennes. Ses exercices perso sont recréés
+ * Copie une séance d'un ami dans les siennes. Ses exercices perso sont recréés
  * chez soi, pour que la séance copiée ne dépende pas de son compte.
  */
 export async function copyFriendTemplate(profile: FriendProfile, templateId: string): Promise<Template> {

@@ -35,8 +35,8 @@ export function HomeBoard({ go }: { go: Go }) {
       <section className="glass card home-board-invite">
         <Trophy size={22} strokeWidth={1.7} aria-hidden />
         <div>
-          <h2>Classement entre potes</h2>
-          <p>{!token ? 'Crée ton compte dans Profil pour te comparer à tes potes.' : !group ? 'Rejoins le groupe de tes potes avec leur code.' : 'Pas encore de charge ce mois-ci dans ton groupe.'}</p>
+          <h2>Classement entre amis</h2>
+          <p>{!token ? 'Crée ton compte dans Profil pour te comparer à tes amis.' : !group ? 'Rejoins le groupe de tes amis avec leur code.' : 'Pas encore de charge ce mois-ci dans ton groupe.'}</p>
         </div>
         <button type="button" className="btn-small" onClick={() => go(token ? 'classement' : 'profil')}>
           {token ? 'Voir' : 'Profil'}

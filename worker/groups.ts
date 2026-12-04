@@ -67,7 +67,7 @@ export async function joinGroup(db: D1Database, user: PublicUser, body: unknown)
   const code = typeof raw === 'string' ? normalizeCode(raw) : ''
   if (code.length !== 8) throw new HttpError(400, 'Un code de groupe a 8 caractères, comme ABCD-EFGH.')
   const group = await db.prepare(`${GROUP_SELECT} WHERE g.code = ?`).bind(code).first<GroupRow>()
-  if (!group) throw new HttpError(404, 'Aucun groupe avec ce code. Vérifie-le avec tes potes.')
+  if (!group) throw new HttpError(404, 'Aucun groupe avec ce code. Vérifie-le avec tes amis.')
   const already = await db.prepare('SELECT 1 FROM group_members WHERE group_id = ? AND user_id = ?').bind(group.id, user.id).first()
   if (already) return summary(group)
   if (Number(group.members) >= MAX_MEMBERS) throw new HttpError(400, 'Ce groupe est complet.')
